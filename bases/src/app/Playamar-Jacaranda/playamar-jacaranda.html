@@ -1,4 +1,3 @@
-
 <dl>
   <td>Centro Educativo:</td>
   <dd> {{nombre}} </dd>
@@ -12,11 +11,33 @@
   <td>CENTRO:</td>
   <dd> {{centro}} </dd>
 
-  <td>Logo:</td>
-  <dd><img src="{{img}}"> </dd>
+    <td>Logo:</td>
+  <dd><img [src]="img"></dd>
 </dl>
 
-<button (click)="cambiarCentro()" class="btn btn-primary">
-  Cambiar nombre
+<button *ngIf="nombre === 'IES Jacaranda' && centros.length > 1" (click)="Anterior()" class="btn btn-primary mx-2">
+  &lt; Anterior
 </button>
 
+<button *ngIf="centros.length > 0" (click)="Eliminar()" class="btn btn-primary mx-2">
+  X ELIMINAR
+</button>
+
+<span class="mx-2">
+  POSICIÓN {{ posicion }}
+</span>
+
+<button *ngIf="pila.length > 0" (click)="Insertar()" class="btn btn-primary mx-2">
+  O INSERTAR
+</button>
+
+<button *ngIf="nombre === 'IES Playamar' && centros.length > 1" (click)="Siguiente()" class="btn btn-primary mx-2">
+  Siguiente &gt;
+</button>
+
+<div>
+  <p>PILA:</p>
+  <ul>
+    <li *ngFor="let c of pila">{{ c.nombre }}</li>
+  </ul>
+</div>
