@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Input } from '@angular/core';
 import { Personaje } from '../../interfaces/personaje.interface';
 
 @Component({
@@ -16,6 +16,7 @@ import { Personaje } from '../../interfaces/personaje.interface';
 }*/
 
 export class DbzListaComponent{
+   @Input()
   public listaPersonajes: Personaje[] = [{
     nombre: 'Trunks',
     fuerza: 7000
