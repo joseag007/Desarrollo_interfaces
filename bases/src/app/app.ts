@@ -9,7 +9,7 @@ import { DbzModule } from './dbz/dbz-module'; // Ajusta la ruta si la carpeta ti
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
-  imports: [contadorComponent, PlayamarJacaranda, HeroesModule, DbzModule],
+  imports: [HeroesModule, DbzModule],
 })
 export class App {
   public title: string = "José";
