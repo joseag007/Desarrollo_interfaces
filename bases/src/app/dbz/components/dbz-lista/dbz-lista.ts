@@ -1,4 +1,4 @@
-import { Component, OnInit, Input } from '@angular/core';
+import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 import { Personaje } from '../../interfaces/personaje.interface';
 
 @Component({
@@ -21,4 +21,14 @@ export class DbzListaComponent{
     nombre: 'Trunks',
     fuerza: 7000
   }]
+
+  @Output()
+  public onDelete: EventEmitter<string> = new EventEmitter();
+
+   public borrarPersonaje(id?: string): void {
+    if (!id) return;
+    this.onDelete.emit(id);
+    console.log("personaje eliminado", id)
+  }
+
 }

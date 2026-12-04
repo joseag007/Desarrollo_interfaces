@@ -6,7 +6,12 @@
   name="nombre"
   class="form-control mb-2"
   placeholder="Nombre">
-<input type="text" class="form-control mb-2" placeholder="Fuerza">
+<input
+type="text"
+[(ngModel)]="personaje.fuerza"
+class="form-control mb-2"
+name="Fuerza"
+placeholder="Fuerza">
 <button type="submit" (click)="addPersonaje()" class="btn btn-primary">Añadir</button>
 
 <pre>{{personaje | json}}</pre>

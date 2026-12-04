@@ -8,16 +8,18 @@
   let esUltimo=$last;
   let esPrimero=$first;
   ){
-    <li class="list-group-item"
+    <li class="list-group-item d-flex justify-content-between align-items-center"
     [ngClass]="{
       'list-group-item-primary': esPrimero,
       'list-group-item-secondary': esImpar,
       'list-group-item-danger': esUltimo
     }">
-    <span>{{personaje.nombre}} - </span>
-    <strong>Fuerza:  </strong>
-    <span>{{personaje.fuerza}} - </span>
-    <span>Índice: {{i}} - Es par: {{esPar}} - Es el último: {{esUltimo}}</span>
+    <span>{{personaje.nombre}}-></span>
+    <strong>Fuerza:</strong>
+    <span>{{personaje.fuerza}}</span>
+
+    <button (click)="borrarPersonaje(personaje.id)" class="btn btn-danger">X</button>
+
   </li>
   }
 </ul>

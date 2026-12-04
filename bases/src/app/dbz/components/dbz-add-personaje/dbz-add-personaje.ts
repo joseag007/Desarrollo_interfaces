@@ -1,6 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, EventEmitter, Output } from '@angular/core';
 import { Personaje } from '../../interfaces/personaje.interface';
-import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'dbz-add-personaje',
@@ -9,12 +8,37 @@ import { FormsModule } from '@angular/forms';
   standalone: false
 })
 export class DbzAddPersonaje {
-  public personaje: Personaje ={
+
+  @Output()
+  public onNewPersonaje: EventEmitter<Personaje> = new EventEmitter();
+
+  public personaje: Personaje = {
     nombre: '',
     fuerza: 0
   };
 
-  public addPersonaje(): void{
-    console.log(this.personaje);
+  public addPersonaje(): void {
+
+    if (this.personaje.nombre.length === 0) return;
+
+    this.onNewPersonaje.emit({ ...this.personaje });
+
+    this.personaje = {
+      nombre: '',
+      fuerza: 0
+    }
   }
+
+  public borrarPersonaje(): void {
+
+    if (this.personaje.nombre.length === 0) return;
+
+    this.onNewPersonaje.emit({ ...this.personaje });
+
+    this.personaje = {
+      nombre: '',
+      fuerza: 0
+    }
+  }
+
 }
