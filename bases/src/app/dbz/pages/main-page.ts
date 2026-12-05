@@ -1,24 +1,20 @@
-import {Component, OnInit} from '@angular/core'
-import {Personaje} from '../interfaces/personaje.interface'
-import { DbzAddPersonaje } from '../components/dbz-add-personaje/dbz-add-personaje';
+import { Component } from '@angular/core';
+import { Personaje } from '../interfaces/personaje.interface';
+import { DbzService } from '../services/dbz.service';
 
 @Component({
   selector: 'app-dbz-main-page',
   templateUrl: './main-page.html',
   standalone: false
 })
-export class NameComponent implements OnInit{
-  constructor() {}
+export class MainPageComponent {
 
-  ngOnInit() {}
+  constructor(
+    public dbzService: DbzService
+  ){
+
+  }
+
 }
 
-export class MainPageComponent{
-  public personajes: Personaje[] = [{
-    nombre: 'Krilin',
-    fuerza: 500
-  },{
-    nombre: 'Goku',
-    fuerza: 10000
-  }];
-}
+
